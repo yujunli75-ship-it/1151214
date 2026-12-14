@@ -1,0 +1,2432 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="broadsheet">
+  <title>從讀報到剪報：媒體素養與資訊探索實戰</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500..800;1,400..700&family=Noto+Sans+TC:wght@400;600;700&family=Noto+Serif+TC:wght@400;600;700;900&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Broadsheet) */
+      --background: #f7f3eb;
+      --surface-container-low: #efe8da;
+      --surface-container: #e6ddcc;
+      --surface-container-high: #ddd2be;
+
+      /* Ink */
+      --on-surface: #1a1817;
+      --on-surface-variant: #4d4845;
+
+      /* Rules */
+      --outline: #33302e;
+      --outline-variant: #cdc3b2;
+
+      /* Accents */
+      --primary: #990f3d;
+      --primary-hover: #750a2d;
+      --on-primary: #ffffff;
+      --primary-container: #f4dce2;
+      --on-primary-container: #6b0a2a;
+      --secondary: #0d7680;
+      --secondary-container: #dceef0;
+      --on-secondary-container: #07474d;
+      --tertiary: #0f5499;
+      --tertiary-container: #dce8f5;
+      --on-tertiary-container: #0a3663;
+      --error: #b3261e;
+      --on-error: #ffffff;
+      --error-container: #f9dedc;
+      --on-error-container: #601410;
+
+      /* Data series & semantic */
+      --data-1: #990f3d;
+      --data-2: #0d7680;
+      --data-3: #0f5499;
+      --data-4: #9a6312;
+      --data-4-container: #f5ead6;
+      --on-data-4-container: #5c3a08;
+      --data-context: #bfb5a4;
+
+      --positive: #1b6b3a;
+      --positive-container: #dff0e5;
+      --on-positive-container: #114525;
+      --warning: #8f5600;
+      --warning-container: #f5ead6;
+      --on-warning-container: #593500;
+
+      /* Focus ring */
+      --focus: #990f3d;
+
+      /* Fonts (Traditional Chinese + Broadsheet voices) */
+      --font-headline: 'Noto Serif TC', 'Bitter', serif;
+      --font-body: 'Noto Serif TC', 'Source Serif 4', serif;
+      --font-label: 'Noto Sans TC', 'Source Sans 3', sans-serif;
+
+      /* Shape (Broadsheet square geometry) */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --rule-masthead: 3px double var(--on-surface);
+      --rule-ink: 1px solid var(--on-surface);
+      --rule-section: 2px solid var(--outline);
+      --rule-column: 1px solid var(--outline-variant);
+      --rule-dashed: 1px dashed var(--outline);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.15rem, 1.3rem + 3.2vw, 3.6rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.5vw, 2.2rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      font-optical-sizing: auto;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1160px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h1 {
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.12;
+      letter-spacing: -0.015em;
+    }
+    h2 {
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+    }
+    h3 {
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.3;
+    }
+    p {
+      margin: 0;
+      max-width: 65ch;
+    }
+    .prose-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    /* Masthead (Treatment 1) */
+    .masthead-line {
+      border-bottom: var(--rule-masthead);
+      padding-bottom: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm) var(--space-lg);
+    }
+    .masthead-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm) var(--space-md);
+    }
+    .masthead-meta span + span {
+      border-left: var(--rule-column);
+      padding-left: var(--space-md);
+    }
+    .masthead-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs) var(--space-md);
+    }
+    .nav-link {
+      background: transparent;
+      border: 0;
+      padding: var(--space-xs) 0;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      text-decoration: underline;
+      text-decoration-color: var(--outline-variant);
+      text-underline-offset: 4px;
+      cursor: pointer;
+      transition: color var(--dur-micro) var(--ease-out), text-decoration-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-link:hover {
+      color: var(--primary);
+      text-decoration-color: var(--primary);
+    }
+    .progress-readout {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    .masthead {
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .lede {
+      font-size: clamp(1.1rem, 1.02rem + 0.4vw, 1.3rem);
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+      max-width: 58ch;
+    }
+
+    /* Hairline columns (Treatment 3) */
+    .columns {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+      border-bottom: var(--rule-column);
+      padding-bottom: var(--space-md);
+    }
+    .columns > * {
+      border-left: var(--rule-column);
+      padding: var(--space-xs) var(--space-lg);
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .columns > :first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .columns > :last-child {
+      padding-right: 0;
+    }
+
+    .columns-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-md);
+    }
+    .columns-4 > * {
+      border-left: var(--rule-column);
+      padding: var(--space-xs) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .columns-4 > :first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .columns-4 > :last-child {
+      padding-right: 0;
+    }
+
+    .columns-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0;
+    }
+    .columns-2 > * {
+      border-left: var(--rule-column);
+      padding: var(--space-xs) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .columns-2 > :first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .columns-2 > :last-child {
+      padding-right: 0;
+    }
+
+    /* Section openers (Treatment 4) */
+    .section-open {
+      border-top: var(--rule-section);
+      padding-top: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .section-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      letter-spacing: 0.04em;
+    }
+
+    /* Bare teal tags (Treatment 5) - used on --background only */
+    .tag {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: transparent;
+      padding: 0;
+      display: inline-block;
+    }
+    .kicker-muted {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .key-figure-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    /* Buttons (square, Broadsheet) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+    .btn:active:not(:disabled) {
+      background-color: var(--surface-container);
+    }
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Tables (Broadsheet: ink rule top/bottom, row hairlines only) */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    table.broadsheet-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-section);
+      font-size: 0.96rem;
+    }
+    table.broadsheet-table th {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule-ink);
+      vertical-align: bottom;
+    }
+    table.broadsheet-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule-column);
+      vertical-align: top;
+      line-height: 1.55;
+    }
+    table.broadsheet-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+    table.broadsheet-table th:first-child,
+    table.broadsheet-table td:first-child {
+      padding-left: 0;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* Section 1: Anatomy Explorer */
+    .anatomy-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .newspaper-mockup {
+      border: 2px solid var(--on-surface);
+      background-color: var(--background);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .mockup-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-md);
+      border-top: var(--rule-ink);
+      padding-top: var(--space-sm);
+    }
+    .anatomy-hotspot {
+      width: 100%;
+      text-align: left;
+      background-color: transparent;
+      border: 1px dashed var(--outline-variant);
+      padding: var(--space-sm);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .anatomy-hotspot:hover {
+      background-color: var(--surface-container-low);
+      border-color: var(--outline);
+    }
+    .anatomy-hotspot.is-active {
+      background-color: var(--primary-container);
+      border: 1px solid var(--primary);
+      color: var(--on-surface);
+    }
+    .hotspot-badge {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+    }
+    .mockup-headline-sample {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: 1.2rem;
+      line-height: 1.25;
+    }
+    .mockup-subhead-sample {
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+    }
+    .mockup-photo-box {
+      border: 1px solid var(--outline);
+      background-color: var(--surface-container-low);
+      padding: var(--space-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 96px;
+    }
+    .anatomy-inspector {
+      background-color: var(--surface-container-low);
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .inspector-meta {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+    }
+    .inspector-box {
+      border-top: var(--rule-column);
+      padding-top: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .inspector-box-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Section 2: 5W1H Grid & Lab */
+    .w5h1-reference {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+    }
+    .w5h1-cell {
+      padding: var(--space-md);
+      border-left: var(--rule-column);
+      border-bottom: var(--rule-column);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .w5h1-cell:nth-child(3n+1) {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .w5h1-cell:nth-child(n+4) {
+      border-bottom: 0;
+    }
+    .w5h1-code {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+    }
+
+    .lab-panel {
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-section);
+      padding-block: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .sample-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      border-bottom: var(--rule-column);
+      padding-bottom: var(--space-md);
+    }
+    .sample-tab {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background-color: transparent;
+      border: 1px solid var(--outline-variant);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .sample-tab:hover {
+      border-color: var(--outline);
+      background-color: var(--surface-container-low);
+    }
+    .sample-tab.is-active {
+      background-color: var(--on-surface);
+      color: var(--background);
+      border-color: var(--on-surface);
+    }
+
+    .pen-palette {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .pen-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: 1px solid var(--outline);
+      background-color: var(--background);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .pen-btn:hover {
+      background-color: var(--surface-container-low);
+    }
+    .pen-btn.is-selected {
+      box-shadow: inset 0 -4px 0 var(--primary);
+      background-color: var(--surface-container-low);
+      border-color: var(--on-surface);
+    }
+    .pen-swatch {
+      width: 10px;
+      height: 10px;
+      display: inline-block;
+      border: 1px solid var(--on-surface);
+    }
+    .swatch-who { background-color: var(--primary); }
+    .swatch-what { background-color: var(--secondary); }
+    .swatch-when { background-color: var(--tertiary); }
+    .swatch-where { background-color: var(--data-4); }
+    .swatch-why { background-color: var(--positive); }
+    .swatch-how { background-color: var(--on-surface); }
+
+    .article-dissect-box {
+      background-color: var(--surface-container-low);
+      padding: var(--space-lg);
+      border-left: 3px solid var(--outline);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .dissect-headline {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.5rem);
+      line-height: 1.3;
+    }
+    .dissect-body {
+      font-size: clamp(1.05rem, 1rem + 0.25vw, 1.2rem);
+      line-height: 1.95;
+      max-width: 65ch;
+    }
+    .token-span {
+      border: 0;
+      background-color: var(--background);
+      border-bottom: 2px dashed var(--outline);
+      padding: 2px var(--space-xs);
+      margin: 0 2px;
+      cursor: pointer;
+      font: inherit;
+      color: var(--on-surface);
+      display: inline;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .token-span:hover {
+      background-color: var(--surface-container-high);
+    }
+    .token-tag-chip {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: 1px var(--space-xs);
+      margin-right: var(--space-xs);
+      vertical-align: 1px;
+      display: inline-block;
+    }
+    .tagged-who { background-color: var(--primary-container); color: var(--on-primary-container); border-bottom: 2px solid var(--primary); }
+    .tagged-what { background-color: var(--secondary-container); color: var(--on-secondary-container); border-bottom: 2px solid var(--secondary); }
+    .tagged-when { background-color: var(--tertiary-container); color: var(--on-tertiary-container); border-bottom: 2px solid var(--tertiary); }
+    .tagged-where { background-color: var(--data-4-container); color: var(--on-data-4-container); border-bottom: 2px solid var(--data-4); }
+    .tagged-why { background-color: var(--positive-container); color: var(--on-positive-container); border-bottom: 2px solid var(--positive); }
+    .tagged-how { background-color: var(--surface-container-high); color: var(--on-surface); border-bottom: 2px solid var(--on-surface); }
+
+    .feedback-banner {
+      padding: var(--space-sm) var(--space-md);
+      border-left: 4px solid var(--outline);
+      background-color: var(--background);
+      font-family: var(--font-label);
+      font-size: 0.92rem;
+      line-height: 1.5;
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+    }
+    .feedback-banner.is-success {
+      border-left-color: var(--positive);
+      background-color: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+    .feedback-banner.is-error {
+      border-left-color: var(--error);
+      background-color: var(--error-container);
+      color: var(--on-error-container);
+    }
+    .feedback-banner.is-info {
+      border-left-color: var(--tertiary);
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    .aside-literacy {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    /* Section 3: Treasure Hunt Game */
+    .hunt-controls {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      background-color: var(--surface-container-low);
+      padding: var(--space-lg);
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-ink);
+    }
+    .hunt-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm) var(--space-md);
+    }
+    .mission-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .mission-pill {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: 1px solid var(--outline);
+      background-color: var(--background);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .mission-pill.is-current {
+      background-color: var(--on-surface);
+      color: var(--background);
+      border-color: var(--on-surface);
+    }
+    .mission-pill.is-solved {
+      background-color: var(--positive-container);
+      color: var(--on-positive-container);
+      border-color: var(--positive);
+    }
+    .mission-pill.is-current.is-solved {
+      background-color: var(--positive);
+      color: var(--on-primary);
+      border-color: var(--positive);
+    }
+
+    .hunt-paper {
+      border: 2px solid var(--on-surface);
+      background-color: var(--background);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .hunt-zone {
+      width: 100%;
+      text-align: left;
+      background-color: transparent;
+      border: 1px dashed var(--outline-variant);
+      padding: var(--space-md);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .hunt-zone:hover {
+      background-color: var(--surface-container-low);
+      border-color: var(--outline);
+    }
+    .hunt-zone.is-found {
+      background-color: var(--positive-container);
+      border: 2px solid var(--positive);
+      color: var(--on-positive-container);
+    }
+    .hunt-zone.is-wrong {
+      background-color: var(--error-container);
+      border: 2px solid var(--error);
+    }
+    .hunt-columns {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: var(--space-md);
+      border-top: var(--rule-ink);
+      padding-top: var(--space-md);
+    }
+    .hunt-col {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      border-left: var(--rule-column);
+      padding-left: var(--space-md);
+    }
+    .hunt-col:first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .zone-label-tag {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+    .hunt-zone.is-found .zone-label-tag {
+      color: var(--on-positive-container);
+    }
+
+    /* Section 4: Clipping Studio & Rubric */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .studio-form {
+      background-color: var(--surface-container-low);
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+    .field-input, .field-textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+    .field-textarea {
+      min-height: 88px;
+      resize: vertical;
+    }
+    .field-input:focus-visible, .field-textarea:focus-visible {
+      border-color: var(--primary);
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .a3-preview-frame {
+      border: 2px solid var(--on-surface);
+      background-color: var(--background);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .a3-minefield-guide {
+      border: 1px dashed var(--primary);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      min-height: 460px;
+    }
+    .a3-banner-zone {
+      border-bottom: var(--rule-section);
+      padding-bottom: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .a3-title-render {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: 1.45rem;
+      line-height: 1.2;
+      color: var(--on-surface);
+      word-break: break-word;
+    }
+    .a3-placeholder {
+      color: var(--on-surface-variant);
+      font-style: italic;
+    }
+    .a3-body-cols {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      flex: 1;
+    }
+    .a3-col-box {
+      border-top: var(--rule-ink);
+      padding-top: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .a3-citation-strip {
+      border-top: var(--rule-ink);
+      padding-top: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Rubric Checklist */
+    .rubric-box {
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .rubric-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm) var(--space-xl);
+    }
+    .rubric-item {
+      border-bottom: var(--rule-column);
+      padding-block: var(--space-sm);
+    }
+    .rubric-label {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      cursor: pointer;
+      min-height: 44px;
+      padding-block: var(--space-xs);
+    }
+    .rubric-checkbox {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    /* Footer Colophon */
+    .colophon {
+      border-top: var(--rule-section);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-2xl);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .anatomy-workspace,
+      .studio-grid,
+      .hunt-columns {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hunt-col {
+        border-left: 0;
+        padding-left: 0;
+        border-top: var(--rule-column);
+        padding-top: var(--space-md);
+      }
+      .hunt-col:first-child {
+        border-top: 0;
+        padding-top: 0;
+      }
+      .columns-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-md);
+      }
+      .columns-4 > * {
+        border-left: 0;
+        padding: var(--space-sm) 0;
+        border-bottom: var(--rule-column);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .columns,
+      .columns-2,
+      .columns-4,
+      .w5h1-reference,
+      .mockup-grid,
+      .field-row-2,
+      .a3-body-cols,
+      .rubric-list {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .columns > *,
+      .columns-2 > *,
+      .w5h1-cell {
+        border-left: 0;
+        padding-left: 0;
+        padding-right: 0;
+        border-bottom: var(--rule-column);
+        padding-block: var(--space-sm);
+      }
+      .columns > :last-child,
+      .columns-2 > :last-child,
+      .w5h1-cell:last-child {
+        border-bottom: 0;
+      }
+      .masthead-meta span + span {
+        border-left: 0;
+        padding-left: 0;
+      }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- MASTHEAD -->
+    <header aria-label="特刊報頭與導覽">
+      <div class="masthead-line">
+        <div class="masthead-meta">
+          <span>圖書館媒體素養與讀報教育特刊</span>
+          <span>第 01 號｜資訊探索實戰</span>
+          <span class="progress-readout" id="global-progress">學習進度：0 / 15</span>
+        </div>
+        <nav class="masthead-nav" aria-label="章節快速跳轉">
+          <button type="button" class="nav-link" onclick="scrollToSection('sec-anatomy')">壹・版面架構</button>
+          <button type="button" class="nav-link" onclick="scrollToSection('sec-5w1h')">貳・5W1H 拆解</button>
+          <button type="button" class="nav-link" onclick="scrollToSection('sec-treasure-hunt')">參・報紙尋寶</button>
+          <button type="button" class="nav-link" onclick="scrollToSection('sec-clipping')">肆・主題剪報</button>
+        </nav>
+      </div>
+
+      <div class="masthead">
+        <h1>從讀報到剪報：媒體素養與資訊探索實戰</h1>
+        <p class="lede">
+          報紙不只是昨日的紙本紀錄，更是圖書館裡連結公共對話、練習事實查核與展開專題探究的核心資源。跟著報紙的版面結構、5W1H 記者提問法、跨版尋寶遊戲與主題剪報工作坊，一步步建立獨立判斷與編輯策展能力。
+        </p>
+      </div>
+
+      <div class="columns" aria-label="核心學習軸線">
+        <div>
+          <span class="tag">學習軸線 01</span>
+          <span class="key-figure-title">版面架構與新聞機能</span>
+          <span class="kicker-muted">認識標題、導言、圖說與新聞分類，區分事實報導與副刊廣告</span>
+        </div>
+        <div>
+          <span class="tag">學習軸線 02</span>
+          <span class="key-figure-title">5W1H 六何事實拆解</span>
+          <span class="kicker-muted">用六個關鍵問題拆解新聞導言，並比較多方媒體防範片面資訊</span>
+        </div>
+        <div>
+          <span class="tag">學習軸線 03</span>
+          <span class="key-figure-title">報紙尋寶與主題剪報</span>
+          <span class="kicker-muted">實地完成新聞線索搜查，標註正確出處並編排個人主題剪報</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 1: NEWSPAPER ANATOMY & FUNCTION -->
+    <section id="sec-anatomy" class="section-open" aria-labelledby="h-anatomy">
+      <div class="section-header">
+        <span class="section-label">壹｜版面架構與新聞機能</span>
+        <h2 id="h-anatomy">為什麼圖書館裡的報紙，是練習媒體識讀的最佳起點？</h2>
+      </div>
+
+      <div class="prose-stack">
+        <p>
+          新聞不只是吸引眼球的奇聞軼事，它具有高度的<strong>公共性</strong>，是公民社會對話與參與公共事務的基礎。每一則新聞背後，都是記者經過計畫性採訪、資料蒐集與多方查證而產製的內容。
+        </p>
+        <p>
+          圖書館典藏的紙本報刊（如《國語日報》與各大主流報紙）以及兒童、科普雜誌，都是極佳的探究資源。不過，閱讀報紙的方法和閱讀故事書截然不同：讀故事書常需要從第一頁逐字讀到結局；<strong>讀報紙則講究先瀏覽標題掌握當日大事，再閱讀第一段「導言」與照片旁的「圖說」抓取核心重點</strong>，最後依自己的關注主題深入內文或翻閱不同版面。
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="broadsheet-table" aria-label="報紙、雜誌與故事書比較">
+          <thead>
+            <tr>
+              <th scope="col">媒體類型</th>
+              <th scope="col">內容性質與時效</th>
+              <th scope="col">圖書館常見館藏範例</th>
+              <th scope="col">建議閱讀與探究方法</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>報紙媒體</td>
+              <td>每日或定期出刊，記錄即時公共事件、社會議題與國際動態，講究時效與事實核對。</td>
+              <td>《國語日報》、各大綜合性日報、地方與文教報刊。</td>
+              <td>先掃描各版面標題與新聞分類，讀懂第一段導言與圖說（5W1H），再決定是否深讀或剪報存檔。</td>
+            </tr>
+            <tr>
+              <td>雜誌媒體</td>
+              <td>週報、雙週刊或月刊，針對特定主題進行深度專題、人物訪談與視覺化圖表整理。</td>
+              <td>《未來兒童》、科普雜誌、人文與時事刊物。</td>
+              <td>善用目錄鎖定專題，搭配報紙即時新聞交叉印證背景脈絡，補充長期趨勢知識。</td>
+            </tr>
+            <tr>
+              <td>故事書文本</td>
+              <td>以情節鋪陳、角色塑造或文學想像為主，較少承載即時公共新聞與記者採訪結構。</td>
+              <td>繪本、青少年小說、文學散文與歷史故事。</td>
+              <td>依循起承轉合順序閱讀，體會情節張力與寫作修辭，不宜直接套用新聞導言跳讀法。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section-header">
+        <h3>報紙頭版結構互動解剖圖：點擊版面區塊認識閱讀門道</h3>
+        <p class="kicker-muted">請點選左側模擬報紙中的任意虛線區塊，右側將即時顯示該要素在讀報與查證上的功能。</p>
+      </div>
+
+      <div class="anatomy-workspace">
+        <div class="newspaper-mockup" role="region" aria-label="可點擊的報紙頭版結構圖">
+          <button type="button" class="anatomy-hotspot is-active" id="hotspot-masthead" onclick="selectAnatomy('masthead')">
+            <span class="hotspot-badge">01｜報頭（刊名・日期・版次）</span>
+            <span class="mockup-headline-sample">城市圖書館日報｜2026 年 12 月 13 日・第 01 版（頭版）</span>
+          </button>
+
+          <button type="button" class="anatomy-hotspot" id="hotspot-sections" onclick="selectAnatomy('sections')">
+            <span class="hotspot-badge">02｜新聞分類與版面導引</span>
+            <span class="mockup-subhead-sample">頭版要聞・第 2 版國際視野・第 5 版文教科學・第 8 版副刊藝文</span>
+          </button>
+
+          <div class="mockup-grid">
+            <div style="display:flex; flex-direction:column; gap:var(--space-sm);">
+              <button type="button" class="anatomy-hotspot" id="hotspot-headline" onclick="selectAnatomy('headline')">
+                <span class="hotspot-badge">03｜標題系統（肩標・主標・副標）</span>
+                <span class="mockup-headline-sample">公共圖書館串聯百校推讀報計畫　培養市民媒體識讀力</span>
+                <span class="mockup-subhead-sample">跨館合作提供免費紙媒專區，引導讀者練習比對消息來源</span>
+              </button>
+
+              <button type="button" class="anatomy-hotspot" id="hotspot-lead" onclick="selectAnatomy('lead')">
+                <span class="hotspot-badge">04｜導言（新聞第一段）</span>
+                <span class="mockup-subhead-sample">【本報訊】為提升民眾資訊判讀能力，全國十二座公共圖書館於本週起同步設置「讀報探究專區」，透過 5W1H 導讀卡與主題剪報工作坊，邀請社區居民從紙本新聞學習查證事實。</span>
+              </button>
+
+              <button type="button" class="anatomy-hotspot" id="hotspot-byline" onclick="selectAnatomy('byline')">
+                <span class="hotspot-badge">06｜記者署名・電頭・資料出處</span>
+                <span class="mockup-subhead-sample">記者陳明哲／臺北採訪報導｜資料來源：本報 2026/12/13 第 01 版</span>
+              </button>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:var(--space-sm);">
+              <button type="button" class="anatomy-hotspot" id="hotspot-photo" onclick="selectAnatomy('photo')">
+                <span class="hotspot-badge">05｜新聞照片與圖說</span>
+                <div class="mockup-photo-box" aria-hidden="true">
+                  <svg width="72" height="54" viewBox="0 0 72 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="2" y="2" width="68" height="50" stroke="currentColor" stroke-width="1.5"/>
+                    <line x1="10" y1="14" x2="36" y2="14" stroke="currentColor" stroke-width="2"/>
+                    <line x1="10" y1="22" x2="32" y2="22" stroke="currentColor" stroke-width="1.5"/>
+                    <line x1="10" y1="29" x2="34" y2="29" stroke="currentColor" stroke-width="1.5"/>
+                    <rect x="42" y="12" width="20" height="28" stroke="currentColor" stroke-width="1.5"/>
+                    <circle cx="52" cy="22" r="4" stroke="currentColor" stroke-width="1.5"/>
+                    <path d="M44 38C45 33 59 33 60 38" stroke="currentColor" stroke-width="1.5"/>
+                  </svg>
+                </div>
+                <span class="mockup-subhead-sample">圖說：圖書館讀者於週六上午在閱報區討論頭版新聞重點，並以螢光筆標記事件關鍵時間與地點。</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="anatomy-inspector" aria-live="polite" id="anatomy-inspector">
+          <span class="inspector-meta" id="inspector-code">結構要素 01｜MASTHEAD</span>
+          <h3 id="inspector-title">報頭（刊名、日期與版次）</h3>
+          <p id="inspector-desc">
+            位於報紙最頂端的版面門面，明確標示報刊名稱、出版年月日、星期與目前所在版次。它是判斷一則新聞是否仍具「時效性」以及記錄引用出處的第一道依據。
+          </p>
+          <div class="inspector-box">
+            <span class="inspector-box-label">在圖書館讀報與剪報時怎麼用？</span>
+            <p id="inspector-tip">
+              剪報前務必先看報頭並抄下「報刊名、日期、版次」。許多人剪下精彩報導卻忘了記錄日期，事後將無法查證事件時間軸，也無法正確標明出處。
+            </p>
+          </div>
+          <div class="inspector-box">
+            <span class="inspector-box-label">新聞功能辨識</span>
+            <p id="inspector-role">協助讀者確認資訊發表時間點，避免把去年的舊聞當作今日突發消息。</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 2: 5W1H & SMART READING -->
+    <section id="sec-5w1h" class="section-open" aria-labelledby="h-5w1h">
+      <div class="section-header">
+        <span class="section-label">貳｜5W1H 六何拆解與識讀查證</span>
+        <h2 id="h-5w1h">讀懂第一段導言與圖說，用六個問題揪出新聞骨幹</h2>
+      </div>
+
+      <div class="prose-stack">
+        <p>
+          記者在採訪與撰寫新聞時，會透過<strong>「六何法（5W1H）」</strong>蒐集事實與多方意見，並將最關鍵的資訊濃縮在新聞的第一段（導言）或照片旁的圖說中。掌握這六把鑰匙，就能在三十秒內看穿一則報導究竟講了哪些事實，又遺漏了什麼脈絡。
+        </p>
+      </div>
+
+      <div class="w5h1-reference" aria-label="5W1H 六何要素說明">
+        <div class="w5h1-cell">
+          <span class="w5h1-code">WHO｜何人</span>
+          <strong>誰參與或受影響？</strong>
+          <span class="kicker-muted">事件主角、執行單位、受訪專家或相關民眾。</span>
+        </div>
+        <div class="w5h1-cell">
+          <span class="w5h1-code">WHAT｜何事</span>
+          <strong>發生了什麼事？</strong>
+          <span class="kicker-muted">事件的核心主題、決議內容或具體行動。</span>
+        </div>
+        <div class="w5h1-cell">
+          <span class="w5h1-code">WHEN｜何時</span>
+          <strong>在什麼時間點？</strong>
+          <span class="kicker-muted">事件發生的日期、時段或實施期間。</span>
+        </div>
+        <div class="w5h1-cell">
+          <span class="w5h1-code">WHERE｜何地</span>
+          <strong>在什麼地點？</strong>
+          <span class="kicker-muted">事件發生的城市、館舍、國家或區域。</span>
+        </div>
+        <div class="w5h1-cell">
+          <span class="w5h1-code">WHY｜為何</span>
+          <strong>為什麼發生？</strong>
+          <span class="kicker-muted">事件背後的起因、問題脈絡或推動目的。</span>
+        </div>
+        <div class="w5h1-cell">
+          <span class="w5h1-code">HOW｜如何</span>
+          <strong>過程與做法為何？</strong>
+          <span class="kicker-muted">事情如何進行、採用什麼方法或配套措施。</span>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE 5W1H DISSECTION LAB -->
+      <div class="lab-panel" role="region" aria-label="5W1H 新聞導言互動拆解練習">
+        <div class="section-header">
+          <h3>新聞導言 5W1H 畫線拆解實驗室</h3>
+          <p class="kicker-muted">
+            操作方式：先選擇下方的「新聞範例」，接著點選一支「5W1H 標記筆」，再點擊新聞內文中帶有底線的片段完成標記。
+          </p>
+        </div>
+
+        <div class="sample-tabs" role="tablist" aria-label="切換新聞範例">
+          <button type="button" role="tab" aria-selected="true" class="sample-tab is-active" id="sample-tab-0" onclick="selectSample(0)">範例一｜頭版國際閱讀新聞</button>
+          <button type="button" role="tab" aria-selected="false" class="sample-tab" id="sample-tab-1" onclick="selectSample(1)">範例二｜文教與讀報工作坊</button>
+          <button type="button" role="tab" aria-selected="false" class="sample-tab" id="sample-tab-2" onclick="selectSample(2)">範例三｜照片圖說重點練習</button>
+        </div>
+
+        <div class="pen-palette" role="group" aria-label="選擇 5W1H 標記筆">
+          <span class="field-label" style="margin-right: var(--space-xs);">選擇標記筆：</span>
+          <button type="button" class="pen-btn is-selected" id="pen-who" onclick="selectPen('who')"><span class="pen-swatch swatch-who" aria-hidden="true"></span>Who 何人</button>
+          <button type="button" class="pen-btn" id="pen-what" onclick="selectPen('what')"><span class="pen-swatch swatch-what" aria-hidden="true"></span>What 何事</button>
+          <button type="button" class="pen-btn" id="pen-when" onclick="selectPen('when')"><span class="pen-swatch swatch-when" aria-hidden="true"></span>When 何時</button>
+          <button type="button" class="pen-btn" id="pen-where" onclick="selectPen('where')"><span class="pen-swatch swatch-where" aria-hidden="true"></span>Where 何地</button>
+          <button type="button" class="pen-btn" id="pen-why" onclick="selectPen('why')"><span class="pen-swatch swatch-why" aria-hidden="true"></span>Why 為何</button>
+          <button type="button" class="pen-btn" id="pen-how" onclick="selectPen('how')"><span class="pen-swatch swatch-how" aria-hidden="true"></span>How 如何</button>
+        </div>
+
+        <div class="article-dissect-box">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:var(--space-sm); align-items:center;">
+            <span class="kicker-muted" id="lab-source-line">版面類型：頭版國際要聞｜導言拆解練習</span>
+            <span class="progress-readout" id="lab-count">本則已完成：0 / 6</span>
+          </div>
+          <div class="dissect-headline" id="lab-headline"></div>
+          <div class="dissect-body" id="lab-body"></div>
+        </div>
+
+        <div class="feedback-banner is-info" id="lab-feedback" aria-live="polite">
+          已選擇「Who 何人」標記筆。請點擊上方新聞段落中對應「人或主辦單位」的文句片段。
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" onclick="revealAllSampleTags()">顯示本則標準解析</button>
+          <button type="button" class="btn" onclick="resetCurrentSample()">重設本則標記</button>
+        </div>
+      </div>
+
+      <!-- SMART NEWS READING & FACT CHECKING -->
+      <div class="aside-literacy">
+        <span class="tag">媒體識讀反思</span>
+        <h3>聰明看新聞：為什麼同一件事，各家報紙寫得不太一樣？</h3>
+        <div class="columns-2">
+          <div>
+            <strong>為什麼新聞有時只呈現「部分真實」或變成假新聞？</strong>
+            <p>
+              報紙版面與時間有限，記者選擇採訪哪一位專家、把哪句話放進標題、或是照片只拍到衝突的某個角度，都可能讓讀者只看到「部分真實」。若有人刻意剪輯畫面、捏造數據或搭配誇張標題吸引點閱，就會製造出誤導大眾的假新聞。
+            </p>
+          </div>
+          <div>
+            <strong>預防誤信假新聞的三個圖書館查證習慣</strong>
+            <p>
+              聰明看新聞的做法，就是<strong>同一則新聞多看幾家、比較不同立場的媒體</strong>，才能拼組出接近全貌的事實。同時養成檢查「資料來源」與「發表時間」的習慣，優先核對政府機關（.gov）、學術單位（.edu）或具公信力的資料庫報導。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: NEWSPAPER TREASURE HUNT GAME -->
+    <section id="sec-treasure-hunt" class="section-open" aria-labelledby="h-treasure">
+      <div class="section-header">
+        <span class="section-label">參｜圖書館報紙尋寶互動挑戰</span>
+        <h2 id="h-treasure">實戰演練：走進《閱讀公民報》版面完成六大尋寶任務</h2>
+      </div>
+
+      <p>
+        讀懂報紙結構與 5W1H 之後，現在換你擔任圖書館的「讀報尋寶偵探」。下方是一份模擬的《閱讀公民報》版面，包含頭條新聞、圖說、副刊文章、商業廣告與查證專欄。請依照上方的任務線索，直接點擊報紙版面上正確的區域完成搜查！
+      </p>
+
+      <div class="hunt-controls">
+        <div class="hunt-header-row">
+          <span class="progress-readout" id="hunt-score">尋寶進度：已尋獲 0 / 6 項線索</span>
+          <button type="button" class="btn" id="hunt-reset-btn" onclick="handleResetHunt(this)">重新開始尋寶</button>
+        </div>
+
+        <div class="mission-pills" role="tablist" aria-label="選擇尋寶任務">
+          <button type="button" class="mission-pill is-current" id="mission-pill-0" onclick="selectMission(0)">任務 1</button>
+          <button type="button" class="mission-pill" id="mission-pill-1" onclick="selectMission(1)">任務 2</button>
+          <button type="button" class="mission-pill" id="mission-pill-2" onclick="selectMission(2)">任務 3</button>
+          <button type="button" class="mission-pill" id="mission-pill-3" onclick="selectMission(3)">任務 4</button>
+          <button type="button" class="mission-pill" id="mission-pill-4" onclick="selectMission(4)">任務 5</button>
+          <button type="button" class="mission-pill" id="mission-pill-5" onclick="selectMission(5)">任務 6</button>
+        </div>
+
+        <div>
+          <h3 id="mission-title">任務一｜鎖定出版脈絡</h3>
+          <p id="mission-prompt" style="margin-top: var(--space-xs);">
+            在開始剪報前，必須先確認新聞的時效性與版本資訊。請在下方報紙版面中，找出標示「報刊名稱、出版日期與版次」的區塊。
+          </p>
+        </div>
+
+        <div class="feedback-banner is-info" id="hunt-feedback" aria-live="polite">
+          請點擊下方模擬報紙版面中符合線索的區域。
+        </div>
+      </div>
+
+      <!-- VIRTUAL NEWSPAPER SPREAD -->
+      <div class="hunt-paper" role="region" aria-label="《閱讀公民報》模擬互動版面">
+        <button type="button" class="hunt-zone" id="zone-masthead" onclick="checkHuntZone('zone-masthead')">
+          <span class="zone-label-tag">版面區塊 A</span>
+          <span style="font-family:var(--font-headline); font-weight:900; font-size:1.35rem;">閱讀公民報｜2026 年 12 月 13 日（星期日）・第 04 版 文教生活版</span>
+        </button>
+
+        <div class="hunt-columns">
+          <div class="hunt-col">
+            <button type="button" class="hunt-zone" id="zone-lead" onclick="checkHuntZone('zone-lead')">
+              <span class="zone-label-tag">版面區塊 B｜頭條新聞</span>
+              <span style="font-family:var(--font-headline); font-weight:700; font-size:1.2rem; line-height:1.3;">
+                行動書車深入山區聚落　週六固定駐點社區中心
+              </span>
+              <span>
+                【本報訊】市立圖書館「行動書車巡迴計畫」本週末起新增三處山區站點，車上備有兒童報紙、科普雜誌與繪本逾五百冊，開放居民現場借閱並參與讀報活動。
+              </span>
+            </button>
+
+            <button type="button" class="hunt-zone" id="zone-why" onclick="checkHuntZone('zone-why')">
+              <span class="zone-label-tag">版面區塊 C｜深入內文</span>
+              <span>
+                館方表示，推動這項服務的原因，是因為部分山區居民與學童往返市區總館的公車車程超過一小時，借還書極為不便，因此決定主動將圖書與報紙資源送進社區廣場，縮短城鄉閱讀落差。
+              </span>
+            </button>
+
+            <button type="button" class="hunt-zone" id="zone-byline" onclick="checkHuntZone('zone-byline')">
+              <span class="zone-label-tag">版面區塊 D｜署名與出處</span>
+              <span style="font-family:var(--font-label); font-size:0.9rem;">
+                記者林書宇／在地採訪報導｜剪報引用紀錄格式：《閱讀公民報》2026 年 12 月 13 日・第 04 版〈行動書車深入山區聚落〉
+              </span>
+            </button>
+          </div>
+
+          <div class="hunt-col">
+            <button type="button" class="hunt-zone" id="zone-caption" onclick="checkHuntZone('zone-caption')">
+              <span class="zone-label-tag">版面區塊 E｜現場影像</span>
+              <div class="mockup-photo-box" aria-hidden="true" style="min-height:110px;">
+                <svg width="110" height="64" viewBox="0 0 110 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="6" y="16" width="66" height="34" stroke="currentColor" stroke-width="1.75"/>
+                  <path d="M72 24H92L102 36V50H72V24Z" stroke="currentColor" stroke-width="1.75"/>
+                  <circle cx="26" cy="52" r="7" stroke="currentColor" stroke-width="1.75"/>
+                  <circle cx="84" cy="52" r="7" stroke="currentColor" stroke-width="1.75"/>
+                  <line x1="16" y1="26" x2="60" y2="26" stroke="currentColor" stroke-width="1.5"/>
+                  <line x1="16" y1="34" x2="52" y2="34" stroke="currentColor" stroke-width="1.5"/>
+                </svg>
+              </div>
+              <span style="font-size:0.92rem; color:var(--on-surface-variant);">
+                圖說：圖書館志工於週六上午在社區廣場開啟書車側門，協助居民挑選《國語日報》與科普讀物，半小時內吸引三十餘位民眾翻閱。
+              </span>
+            </button>
+
+            <button type="button" class="hunt-zone" id="zone-literacy" onclick="checkHuntZone('zone-literacy')">
+              <span class="zone-label-tag">版面區塊 F｜讀報小專欄</span>
+              <strong>聰明看新聞查證提醒</strong>
+              <span style="font-size:0.92rem;">
+                看到網路或群組流傳的震撼消息時，先別急著轉傳！請先比對至少兩家不同立場的媒體報導，並查看是否標明原始調查機關或記者署名，避免只接收片面事實。
+              </span>
+            </button>
+          </div>
+
+          <div class="hunt-col">
+            <button type="button" class="hunt-zone" id="zone-supplement" onclick="checkHuntZone('zone-supplement')">
+              <span class="zone-label-tag">版面區塊 G｜文藝副刊</span>
+              <strong style="font-family:var(--font-headline);">冬日午後的舊書攤茶香</strong>
+              <span style="font-size:0.92rem;">
+                巷口那間舊書屋總在微雨時飄出焙茶氣味。我推開木門，想起去年冬天在書頁夾縫裡發現的一枚乾燥銀杏葉，像一封沒有署名的慢遞信……（文／曉風）
+              </span>
+            </button>
+
+            <button type="button" class="hunt-zone" id="zone-ad" onclick="checkHuntZone('zone-ad')">
+              <span class="zone-label-tag">版面區塊 H｜商業訊息</span>
+              <strong>【廣告】晨光文具行年終特賣</strong>
+              <span style="font-size:0.92rem;">
+                剪貼專用 A3 美術白報紙、雙頭螢光標記筆、口紅膠全面八折！出示圖書館借閱證再贈資料夾一只，活動至本月底止。
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: THEMATIC CLIPPING STUDIO & GUIDE -->
+    <section id="sec-clipping" class="section-open" aria-labelledby="h-clipping">
+      <div class="section-header">
+        <span class="section-label">肆｜主題剪報策展與創作指南</span>
+        <h2 id="h-clipping">從讀報者成為編輯台策展人：四步驟完成你的主題剪報</h2>
+      </div>
+
+      <p>
+        「主題剪報」不只是把報紙剪下來貼在紙上，而是體驗報紙編輯的歷程：從挑選關心的主題出發，蒐集多方報導、拆解重點摘要、正確標明出處，最後像專業編輯一樣將圖文編排在 A3 白報紙上與他人分享。
+      </p>
+
+      <div class="columns-4" aria-label="主題剪報創作四步驟">
+        <div>
+          <span class="tag">步驟 01</span>
+          <strong>選定主題與名詞關鍵字</strong>
+          <span class="kicker-muted">先從生活興趣或社會議題發想心智圖，鎖定 2 至 3 個核心名詞作為蒐集線索。</span>
+        </div>
+        <div>
+          <span class="tag">步驟 02</span>
+          <strong>跨版蒐集並篩選報導</strong>
+          <span class="kicker-muted">從報紙與期刊中找出相關文章，優先選取跨日期或不同立場的報導以拼組全貌。</span>
+        </div>
+        <div>
+          <span class="tag">步驟 03</span>
+          <strong>摘要 5W1H 與標註出處</strong>
+          <span class="kicker-muted">用自己的話整理重點與心得，切勿整段抄襲；務必抄錄報刊名、日期、版次與記者或編者。</span>
+        </div>
+        <div>
+          <span class="tag">步驟 04</span>
+          <strong>A3 版面規劃與避開地雷</strong>
+          <span class="kicker-muted">設定清楚的主標題與字體大小階層，預留紙張四邊空白，避開折線或裁切地雷區。</span>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE CLIPPING STUDIO -->
+      <div class="section-header">
+        <h3>主題剪報企劃工作坊與 A3 版面即時預覽</h3>
+        <p class="kicker-muted">
+          在左側填入你的剪報構想，右側會即時生成 A3 版面配置藍圖，並自動組合規範的出處格式。完成後可下載企劃單作為實作底稿。
+        </p>
+      </div>
+
+      <div class="studio-grid">
+        <div class="studio-form" role="form" aria-label="主題剪報企劃表單">
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" onclick="loadClippingPreset()">載入示範範例</button>
+            <button type="button" class="btn" id="clip-clear-btn" onclick="handleClearClipping(this)">清空表單</button>
+            <button type="button" class="btn" onclick="exportClippingPlan()">匯出企劃單（.txt）</button>
+          </div>
+
+          <div class="feedback-banner is-info" id="studio-status" aria-live="polite" style="display:none;"></div>
+
+          <div class="field-group">
+            <label class="field-label" for="clip-title">剪報主題名稱（A3 海報主標題，字體需最大最醒目）</label>
+            <input type="text" id="clip-title" class="field-input" placeholder="例如：城市裡的無塑減碳行動觀察" oninput="updateClippingField('title', this.value)">
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="clip-keywords">探索關鍵字詞（建議填寫 2 至 3 個名詞）</label>
+            <input type="text" id="clip-keywords" class="field-input" placeholder="例如：循環杯、垃圾減量、社區環保" oninput="updateClippingField('keywords', this.value)">
+          </div>
+
+          <div class="field-row-2">
+            <div class="field-group">
+              <label class="field-label" for="clip-paper">剪報來源報刊名稱</label>
+              <input type="text" id="clip-paper" class="field-input" placeholder="例如：國語日報" oninput="updateClippingField('paper', this.value)">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="clip-date">出版日期</label>
+              <input type="text" id="clip-date" class="field-input" placeholder="例如：2026/12/13" oninput="updateClippingField('date', this.value)">
+            </div>
+          </div>
+
+          <div class="field-row-2">
+            <div class="field-group">
+              <label class="field-label" for="clip-page">版次與版面名稱</label>
+              <input type="text" id="clip-page" class="field-input" placeholder="例如：第 02 版 焦點新聞" oninput="updateClippingField('page', this.value)">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="clip-author">記者姓名（若無則填主編或編者）</label>
+              <input type="text" id="clip-author" class="field-input" placeholder="例如：記者王小華" oninput="updateClippingField('author', this.value)">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="clip-summary">5W1H 重點摘要（請以自己的話簡述人事時地物與原因）</label>
+            <textarea id="clip-summary" class="field-textarea" placeholder="建議依序寫出誰做了什麼、時間地點及原因經過，避免整段照抄原文。" oninput="updateClippingField('summary', this.value)"></textarea>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="clip-reflection">我的讀報觀點與延伸提問（下一個想查證的問題）</label>
+            <textarea id="clip-reflection" class="field-textarea" placeholder="這篇報導讓你想到什麼？不同立場的媒體可能會怎麼看這件事？" oninput="updateClippingField('reflection', this.value)"></textarea>
+          </div>
+        </div>
+
+        <!-- LIVE A3 PREVIEW -->
+        <div class="a3-preview-frame" role="region" aria-label="A3 主題剪報版面即時預覽">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-xs);">
+            <span class="tag">A3 版面配置藍圖</span>
+            <span class="kicker-muted">外框虛線內側為「安全邊界」，黏貼時請勿越界</span>
+          </div>
+
+          <div class="a3-minefield-guide">
+            <div class="a3-banner-zone">
+              <span class="kicker-muted">主標題區（建議字級最大）</span>
+              <div class="a3-title-render" id="preview-title">
+                <span class="a3-placeholder">尚未填寫主題名稱——請於左側輸入，或點選「載入示範範例」檢視完整效果</span>
+              </div>
+              <div class="kicker-muted" id="preview-keywords">關鍵字詞：尚待設定</div>
+            </div>
+
+            <div class="a3-body-cols">
+              <div class="a3-col-box">
+                <span class="inspector-box-label">左欄｜剪報貼附與 5W1H 摘要區</span>
+                <div style="border:1px dashed var(--outline-variant); padding:var(--space-sm); font-size:0.85rem; color:var(--on-surface-variant);">
+                  〔剪報原文黏貼示意框：請整齊裁切並保留標題與段落，勿遮住四週邊界〕
+                </div>
+                <p id="preview-summary" style="font-size:0.92rem;">
+                  <span class="a3-placeholder">尚未填寫 5W1H 重點摘要。先圈出新聞中的人、事、時、地、因、法，再濃縮成三至四句短文。</span>
+                </p>
+              </div>
+
+              <div class="a3-col-box">
+                <span class="inspector-box-label">右欄｜個人觀點與延伸探索</span>
+                <p id="preview-reflection" style="font-size:0.92rem;">
+                  <span class="a3-placeholder">尚未填寫個人觀點與延伸提問。可記錄讀完後的想法、插圖構思，或下一步想比較的其他新聞觀點。</span>
+                </p>
+              </div>
+            </div>
+
+            <div class="a3-citation-strip" id="preview-citation">
+              資料出處標註預覽：尚未填寫來源報刊與日期（遵守智慧財產權與合理使用原則，引用務必標明出處）
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RUBRIC CHECKLIST -->
+      <div class="rubric-box" role="region" aria-label="主題剪報自我評量檢核清單">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+          <div>
+            <h3>主題剪報自我評量檢核清單</h3>
+            <p class="kicker-muted">完稿前請逐項檢查，確認你的剪報作品同時兼顧內容深度、版面美感與著作權規範。</p>
+          </div>
+          <span class="progress-readout" id="rubric-score">已完成檢核：0 / 6</span>
+        </div>
+
+        <ul class="rubric-list">
+          <li class="rubric-item">
+            <label class="rubric-label">
+              <input type="checkbox" class="rubric-checkbox" id="rubric-0" onchange="toggleRubric(0, this.checked)">
+              <span><strong>選題聚焦：</strong>剪報主題明確，所有剪報文章皆緊扣關鍵字詞。</span>
+            </label>
+          </li>
+          <li class="rubric-item">
+            <label class="rubric-label">
+              <input type="checkbox" class="rubric-checkbox" id="rubric-1" onchange="toggleRubric(1, this.checked)">
+              <span><strong>多元視角：</strong>嘗試蒐集跨日期或不同媒體立場的報導互相對照。</span>
+            </label>
+          </li>
+          <li class="rubric-item">
+            <label class="rubric-label">
+              <input type="checkbox" class="rubric-checkbox" id="rubric-2" onchange="toggleRubric(2, this.checked)">
+              <span><strong>摘要精準：</strong>運用 5W1H 抓出事件核心，以自己的語言寫出摘要而非照抄。</span>
+            </label>
+          </li>
+          <li class="rubric-item">
+            <label class="rubric-label">
+              <input type="checkbox" class="rubric-checkbox" id="rubric-3" onchange="toggleRubric(3, this.checked)">
+              <span><strong>標明出處：</strong>清楚抄錄報刊名稱、出版日期、版次與記者或編者姓名，尊重著作權。</span>
+            </label>
+          </li>
+          <li class="rubric-item">
+            <label class="rubric-label">
+              <input type="checkbox" class="rubric-checkbox" id="rubric-4" onchange="toggleRubric(4, this.checked)">
+              <span><strong>版面清晰：</strong>主標、副標與內文字體大小有層次，文字避開紙張邊界地雷區。</span>
+            </label>
+          </li>
+          <li class="rubric-item">
+            <label class="rubric-label">
+              <input type="checkbox" class="rubric-checkbox" id="rubric-5" onchange="toggleRubric(5, this.checked)">
+              <span><strong>思辨延伸：</strong>在剪報中加入個人反思、評論或想進一步在圖書館查詢的問題。</span>
+            </label>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- COLOPHON -->
+    <footer class="colophon">
+      <strong>編輯室與資料出處說明</strong>
+      <span>
+        本互動學習網站依據「教育部增置國小圖書教師輔導與教育訓練計畫《圖書資訊利用教育課程綱要》」相關教案架構（包含〈圖3-2-1 認識新聞媒體〉、〈圖3-3-2 媒體資訊辨識〉、〈圖3-3-1 資訊需求分析〉、〈圖2-3-1 認識與應用智慧財產權〉及〈資7-2-1 專題探究與海報創作〉）整合編撰，並融入《國語日報》讀報教育指南與剪報實作理念，提供圖書館讀者與一般民眾自主學習使用。
+      </span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const ANATOMY_DATA = {
+      masthead: {
+        code: `結構要素 01｜MASTHEAD`,
+        title: `報頭（刊名、日期與版次）`,
+        desc: `位於報紙最頂端的版面門面，明確標示報刊名稱、出版年月日、星期與目前所在版次。它是判斷一則新聞是否仍具「時效性」以及記錄引用出處的第一道依據。`,
+        tip: `剪報前務必先看報頭並抄下「報刊名、日期、版次」。許多人剪下精彩報導卻忘了記錄日期，事後將無法查證事件時間軸，也無法正確標明出處。`,
+        role: `協助讀者確認資訊發表時間點，避免把去年的舊聞當作今日突發消息。`
+      },
+      sections: {
+        code: `結構要素 02｜SECTIONS & INDEX`,
+        title: `新聞分類與版面導引`,
+        desc: `報紙通常將龐大的每日資訊區分為頭版要聞、國際新聞、政治財經、文教科學、地方生活及藝文副刊等不同版面，方便讀者依需求迅速定位。`,
+        tip: `做主題剪報時，可先透過版面分類鎖定目標範圍（例如科學題目優先看文教科學版，跨國議題看國際版），同時留意「副刊」屬於文學創作而非新聞報導。`,
+        role: `幫讀者區隔「新聞報導」、「評論專欄」、「文學副刊」與「商業廣告」四種不同性質的內容。`
+      },
+      headline: {
+        code: `結構要素 03｜HEADLINE SYSTEM`,
+        title: `標題系統（肩標、主標、副標）`,
+        desc: `主標字級最大、用字最精鍊，負責點出整則新聞的核心事件；肩標常補充背景或地點，副標則延伸說明重要細節或結果。`,
+        tip: `讀報時先快速瀏覽各版標題就能得知當日大事。但也要警覺「標題黨」現象：有時標題為了吸引目光而過度簡化或情緒化，務必再讀內文核對。`,
+        role: `提供新聞的「第一眼摘要」，讓忙碌的讀者在幾秒內決定是否深入閱讀。`
+      },
+      lead: {
+        code: `結構要素 04｜NEWS LEAD`,
+        title: `導言（新聞第一段或第一句話）`,
+        desc: `新聞寫作與故事書不同，採用「倒金字塔結構」把最重要的事實（通常是 Who、What、When、Where）濃縮在開頭第一段，讓讀者不需讀完全文就能掌握主軸。`,
+        tip: `練習從頭版新聞的第一段開始，用不同顏色的筆圈出 5W1H。若發現某則報導的導言完全沒交代「誰、何時、何地」，就要提高警覺並查證其可信度。`,
+        role: `濃縮新聞最核心的事實骨幹，是快節奏讀報與做筆記時最關鍵的段落。`
+      },
+      photo: {
+        code: `結構要素 05｜PHOTO & CAPTION`,
+        title: `新聞照片與圖說`,
+        desc: `照片提供現場的視覺證據，而照片旁簡短的「圖說」文字，往往獨立交代了現場發生的人、事、時、地，是理解新聞的另一條捷徑。`,
+        tip: `翻閱報紙時若時間有限，看「主標題＋照片圖說」就能掌握八成重點；但也要思考照片是否只拍到單一視角，避免以偏概全。`,
+        role: `以影像與精簡文字補充現場情境，常本身就是一段完整的微型導言。`
+      },
+      byline: {
+        code: `結構要素 06｜BYLINE & SOURCE`,
+        title: `記者署名、電頭與資料出處`,
+        desc: `註明這篇報導是由哪位記者、在何處採訪撰寫，或是引自哪一家通訊社與調查單位，代表新聞內容的責任歸屬與查證來源。`,
+        tip: `依據智慧財產權與合理使用原則，不論寫心得或做剪報，只要引用報紙內容或圖片，就必須清楚標明報刊、日期、版次與作者（無作者則記主編或編者）。`,
+        role: `確認消息來源是否透明可信，沒有署名與出處的資訊往往風險較高。`
+      }
+    };
+
+    const SAMPLES_5W1H = [
+      {
+        sourceLine: `版面類型：頭版國際要聞｜導言拆解練習`,
+        headline: `全球公共圖書館串聯「開放閱讀夜」 逾百座城市同步延長館舍服務`,
+        segments: [
+          { id: `s0`, text: `國際圖書館聯盟`, answer: `who` },
+          { id: `s1`, text: `為推廣全民夜間閱讀與社區交流`, answer: `why` },
+          { id: `s2`, text: `於本週五晚間`, answer: `when` },
+          { id: `s3`, text: `在亞洲與歐洲逾百座城市`, answer: `where` },
+          { id: `s4`, text: `聯合舉辦「開放閱讀夜」跨國活動`, answer: `what` },
+          { id: `s5`, text: `透過延長開館至深夜並邀請作家駐館對談，吸引大批上班族與親子共襄盛舉。`, answer: `how` }
+        ]
+      },
+      {
+        sourceLine: `版面類型：文教生活版｜新聞報導拆解練習`,
+        headline: `市立總館啟動媒體素養工作坊 邀市民從報紙練習事實查核`,
+        segments: [
+          { id: `s0`, text: `市立總館與圖書教師輔導團`, answer: `who` },
+          { id: `s1`, text: `自下個月起每週六上午`, answer: `when` },
+          { id: `s2`, text: `將於二樓多功能研習室`, answer: `where` },
+          { id: `s3`, text: `開設「聰明讀報實戰工作坊」`, answer: `what` },
+          { id: `s4`, text: `因為假新聞常混雜部分真實資訊誤導民眾`, answer: `why` },
+          { id: `s5`, text: `課程將帶領學員實際比對三家不同媒體的同題報導，拼組事件全貌。`, answer: `how` }
+        ]
+      },
+      {
+        sourceLine: `版面類型：科學探索版｜照片圖說拆解練習`,
+        headline: `圖說實戰：都會昆蟲生態觀察計畫於河濱公園展開紀錄`,
+        segments: [
+          { id: `s0`, text: `自然科學博物館研究團隊與社區志工`, answer: `who` },
+          { id: `s1`, text: `昨日清晨`, answer: `when` },
+          { id: `s2`, text: `在市郊河濱生態公園`, answer: `where` },
+          { id: `s3`, text: `進行年度都會昆蟲多樣性普查`, answer: `what` },
+          { id: `s4`, text: `以定點攝影搭配公民科學家手寫紀錄表的方式追蹤棲地變化`, answer: `how` },
+          { id: `s5`, text: `期盼藉此評估氣候暖化對都市綠地生態的影響。`, answer: `why` }
+        ]
+      }
+    ];
+
+    const TAG_LABELS = {
+      who: `Who 何人`,
+      what: `What 何事`,
+      when: `When 何時`,
+      where: `Where 何地`,
+      why: `Why 為何`,
+      how: `How 如何`
+    };
+
+    const MISSIONS = [
+      {
+        title: `任務一｜鎖定出版脈絡`,
+        prompt: `在開始剪報前，必須先確認新聞的時效性與版本資訊。請在下方報紙版面中，找出標示「報刊名稱、出版日期與版次」的區塊。`,
+        target: `zone-masthead`,
+        successMsg: `尋獲成功！你找到了報頭（《閱讀公民報》2026/12/13 第 04 版）。剪報時第一件事就是記下日期與版次，才不會遺失時效脈絡。`
+      },
+      {
+        title: `任務二｜分辨新聞與副刊或廣告`,
+        prompt: `編輯想找「具有公共性、經過記者採訪的即時事實報導」，請點選真正的「頭條新聞」，小心不要點成文藝散文或商業廣告！`,
+        target: `zone-lead`,
+        successMsg: `判斷精準！頭條新聞記錄的是具有公共服務意義的事實採訪；副刊小品屬於文學創作，商業廣告則旨在推銷商品。`
+      },
+      {
+        title: `任務三｜從現場圖說抓取線索`,
+        prompt: `如果只有十秒鐘瀏覽這則報導，除了主標題之外，照片旁哪一塊「圖說文字」能最快提供活動人數與現場經過？`,
+        target: `zone-caption`,
+        successMsg: `找對了！照片與圖說往往就是一段濃縮的現場報導，清楚交代了志工、週六上午、社區廣場與參與人數。`
+      },
+      {
+        title: `任務四｜捕捉事件的「為何（Why）」`,
+        prompt: `請仔細閱讀版面文字，找出說明「館方為什麼要大費周章派行動書車上山」的因果段落。`,
+        target: `zone-why`,
+        successMsg: `完全正確！內文第二段清楚指出原因：山區居民往返總館車程超過一小時，因此館方決定主動將閱讀資源送進社區。`
+      },
+      {
+        title: `任務五｜交叉比對防範片面資訊`,
+        prompt: `讀報時若遇到容易引發情緒或爭議的震撼消息，版面上哪一個專欄提醒我們「多看幾家不同立場媒體並查證來源」？`,
+        target: `zone-literacy`,
+        successMsg: `太棒了！這個媒體識讀小專欄提醒我們：同一則新聞多看幾家、比較不同立場並核對來源，就能有效預防誤信假新聞。`
+      },
+      {
+        title: `任務六｜尊重智財與標註完整出處`,
+        prompt: `剪報貼上 A3 白報紙後，最後必須標註資料出處才能符合著作權規範。請找出可供抄錄的「記者署名與引用格式欄」。`,
+        target: `zone-byline`,
+        successMsg: `大功告成！你已掌握報紙尋寶全部六項核心能力：從確認報頭時效、辨識新聞本質、拆解因果圖說到正確標註引用出處。`
+      }
+    ];
+
+    const PRESET_CLIPPING = {
+      title: `校園與社區的減塑進行式：從循環杯看日常永續`,
+      keywords: `循環杯、一次性塑膠減量、社區環保`,
+      paper: `國語日報（生活與環境版）`,
+      date: `2026/12/08`,
+      page: `第 03 版`,
+      author: `記者陳郁文`,
+      summary: `環保局與十所國中小學自本學期起合作試辦「校園減塑循環杯計畫」，針對校慶與社區市集全面改用可重複清洗的環保杯，取代一次性塑膠飲料杯。主辦單位表示，過去一場大型市集往往製造上千個塑膠垃圾，透過押金租借與志工清洗站，減塑率已達七成五。`,
+      reflection: `這則報導顯示「方便」與「環保」可以透過制度設計兼顧。我想進一步到圖書館資料庫查詢其他縣市推動循環杯時遇過哪些衛生或人力困難，並比較不同報紙對成本效益的評論。`
+    };
+
+    let appState = {
+      anatomySelected: `masthead`,
+      activeSampleIdx: 0,
+      dissectedTags: {},
+      currentMissionIdx: 0,
+      solvedMissions: [],
+      clippingDraft: {
+        title: ``,
+        keywords: ``,
+        paper: ``,
+        date: ``,
+        page: ``,
+        author: ``,
+        summary: ``,
+        reflection: ``
+      },
+      rubricChecks: [false, false, false, false, false, false]
+    };
+
+    let selectedPen = `who`;
+
+    function scrollToSection(id) {
+      const target = document.getElementById(id);
+      if (target) {
+        target.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    async function saveState() {
+      updateGlobalProgress();
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Ignore transient storage errors so UI stays responsive
+      }
+    }
+
+    function updateGlobalProgress() {
+      const el = document.getElementById(`global-progress`);
+      if (!el) return;
+      // 6 missions + 6 rubric checks + at least 3 dissected 5W1H items = 15 milestones
+      const dissectedCount = Math.min(3, Object.keys(appState.dissectedTags || {}).length);
+      const missionCount = (appState.solvedMissions || []).length;
+      const rubricCount = (appState.rubricChecks || []).filter(Boolean).length;
+      const total = dissectedCount + missionCount + rubricCount;
+      el.textContent = `學習進度：${total} / 15`;
+    }
+
+    /* ---------- SECTION 1: ANATOMY ---------- */
+    function selectAnatomy(key, skipSave) {
+      const data = ANATOMY_DATA[key];
+      if (!data) return;
+      appState.anatomySelected = key;
+
+      const keys = Object.keys(ANATOMY_DATA);
+      for (let i = 0; i < keys.length; i++) {
+        const k = keys[i];
+        const btn = document.getElementById(`hotspot-${k}`);
+        if (btn) {
+          if (k === key) {
+            btn.classList.add(`is-active`);
+          } else {
+            btn.classList.remove(`is-active`);
+          }
+        }
+      }
+
+      const codeEl = document.getElementById(`inspector-code`);
+      const titleEl = document.getElementById(`inspector-title`);
+      const descEl = document.getElementById(`inspector-desc`);
+      const tipEl = document.getElementById(`inspector-tip`);
+      const roleEl = document.getElementById(`inspector-role`);
+
+      if (codeEl) codeEl.textContent = data.code;
+      if (titleEl) titleEl.textContent = data.title;
+      if (descEl) descEl.textContent = data.desc;
+      if (tipEl) tipEl.textContent = data.tip;
+      if (roleEl) roleEl.textContent = data.role;
+
+      if (!skipSave) saveState();
+    }
+
+    /* ---------- SECTION 2: 5W1H LAB ---------- */
+    function selectPen(penKey) {
+      selectedPen = penKey;
+      const pens = [`who`, `what`, `when`, `where`, `why`, `how`];
+      for (let i = 0; i < pens.length; i++) {
+        const p = pens[i];
+        const btn = document.getElementById(`pen-${p}`);
+        if (btn) {
+          if (p === penKey) {
+            btn.classList.add(`is-selected`);
+          } else {
+            btn.classList.remove(`is-selected`);
+          }
+        }
+      }
+      const fb = document.getElementById(`lab-feedback`);
+      if (fb) {
+        fb.className = `feedback-banner is-info`;
+        fb.textContent = `已選擇「${TAG_LABELS[penKey]}」標記筆。請點擊上方新聞段落中對應的文句片段。`;
+      }
+    }
+
+    function selectSample(idx, skipSave) {
+      if (idx < 0 || idx >= SAMPLES_5W1H.length) return;
+      appState.activeSampleIdx = idx;
+      for (let i = 0; i < SAMPLES_5W1H.length; i++) {
+        const tab = document.getElementById(`sample-tab-${i}`);
+        if (tab) {
+          if (i === idx) {
+            tab.classList.add(`is-active`);
+            tab.setAttribute(`aria-selected`, `true`);
+          } else {
+            tab.classList.remove(`is-active`);
+            tab.setAttribute(`aria-selected`, `false`);
+          }
+        }
+      }
+      renderLabSample();
+      if (!skipSave) saveState();
+    }
+
+    function renderLabSample() {
+      const idx = appState.activeSampleIdx || 0;
+      const sample = SAMPLES_5W1H[idx];
+      if (!sample) return;
+
+      const sourceEl = document.getElementById(`lab-source-line`);
+      const headlineEl = document.getElementById(`lab-headline`);
+      const bodyEl = document.getElementById(`lab-body`);
+      const countEl = document.getElementById(`lab-count`);
+
+      if (sourceEl) sourceEl.textContent = sample.sourceLine;
+      if (headlineEl) headlineEl.textContent = sample.headline;
+      if (!bodyEl) return;
+
+      bodyEl.innerHTML = ``;
+      let solvedCount = 0;
+
+      for (let i = 0; i < sample.segments.length; i++) {
+        const seg = sample.segments[i];
+        const stateKey = `${idx}-${seg.id}`;
+        const assigned = appState.dissectedTags[stateKey];
+
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.className = `token-span`;
+        if (assigned) {
+          solvedCount++;
+          btn.classList.add(`tagged-${assigned}`);
+          const chip = document.createElement(`span`);
+          chip.className = `token-tag-chip`;
+          chip.textContent = `[${TAG_LABELS[assigned]}]`;
+          btn.appendChild(chip);
+        }
+        const txt = document.createTextNode(seg.text);
+        btn.appendChild(txt);
+        btn.setAttribute(`onclick`, `tagSegment('${seg.id}')`);
+        bodyEl.appendChild(btn);
+      }
+
+      if (countEl) {
+        countEl.textContent = `本則已完成：${solvedCount} / ${sample.segments.length}`;
+      }
+    }
+
+    function tagSegment(segId) {
+      const idx = appState.activeSampleIdx || 0;
+      const sample = SAMPLES_5W1H[idx];
+      if (!sample) return;
+
+      let targetSeg = null;
+      for (let i = 0; i < sample.segments.length; i++) {
+        if (sample.segments[i].id === segId) {
+          targetSeg = sample.segments[i];
+          break;
+        }
+      }
+      if (!targetSeg) return;
+
+      const fb = document.getElementById(`lab-feedback`);
+      if (targetSeg.answer === selectedPen) {
+        appState.dissectedTags[`${idx}-${segId}`] = selectedPen;
+        renderLabSample();
+        saveState();
+        if (fb) {
+          fb.className = `feedback-banner is-success`;
+          fb.textContent = `標記正確！「${targetSeg.text}」確實回答了「${TAG_LABELS[selectedPen]}」這項新聞核心問題。`;
+        }
+      } else {
+        if (fb) {
+          fb.className = `feedback-banner is-error`;
+          fb.textContent = `再想一下！「${targetSeg.text}」並不是在回答 ${TAG_LABELS[selectedPen]}，建議切換其他標記筆再試一次。`;
+        }
+      }
+    }
+
+    function revealAllSampleTags() {
+      const idx = appState.activeSampleIdx || 0;
+      const sample = SAMPLES_5W1H[idx];
+      if (!sample) return;
+      for (let i = 0; i < sample.segments.length; i++) {
+        const seg = sample.segments[i];
+        appState.dissectedTags[`${idx}-${seg.id}`] = seg.answer;
+      }
+      renderLabSample();
+      saveState();
+      const fb = document.getElementById(`lab-feedback`);
+      if (fb) {
+        fb.className = `feedback-banner is-success`;
+        fb.textContent = `已為你標示本則新聞的完整 5W1H 六何結構，可切換其他範例繼續挑戰！`;
+      }
+    }
+
+    function resetCurrentSample() {
+      const idx = appState.activeSampleIdx || 0;
+      const sample = SAMPLES_5W1H[idx];
+      if (!sample) return;
+      for (let i = 0; i < sample.segments.length; i++) {
+        delete appState.dissectedTags[`${idx}-${sample.segments[i].id}`];
+      }
+      renderLabSample();
+      saveState();
+      const fb = document.getElementById(`lab-feedback`);
+      if (fb) {
+        fb.className = `feedback-banner is-info`;
+        fb.textContent = `已清除本則新聞的所有標記，可以重新開始拆解練習。`;
+      }
+    }
+
+    /* ---------- SECTION 3: TREASURE HUNT ---------- */
+    function selectMission(idx) {
+      if (idx < 0 || idx >= MISSIONS.length) return;
+      appState.currentMissionIdx = idx;
+      renderHuntUI();
+      saveState();
+    }
+
+    function renderHuntUI() {
+      const idx = appState.currentMissionIdx || 0;
+      const mission = MISSIONS[idx];
+      if (!mission) return;
+
+      const titleEl = document.getElementById(`mission-title`);
+      const promptEl = document.getElementById(`mission-prompt`);
+      const scoreEl = document.getElementById(`hunt-score`);
+      const fbEl = document.getElementById(`hunt-feedback`);
+
+      if (titleEl) titleEl.textContent = mission.title;
+      if (promptEl) promptEl.textContent = mission.prompt;
+      if (scoreEl) {
+        scoreEl.textContent = `尋寶進度：已尋獲 ${(appState.solvedMissions || []).length} / ${MISSIONS.length} 項線索`;
+      }
+
+      for (let i = 0; i < MISSIONS.length; i++) {
+        const pill = document.getElementById(`mission-pill-${i}`);
+        if (pill) {
+          pill.classList.remove(`is-current`, `is-solved`);
+          if (i === idx) pill.classList.add(`is-current`);
+          const isSolved = (appState.solvedMissions || []).indexOf(i) !== -1;
+          if (isSolved) {
+            pill.classList.add(`is-solved`);
+            pill.textContent = `任務 ${i + 1} ✓`;
+          } else {
+            pill.textContent = `任務 ${i + 1}`;
+          }
+        }
+      }
+
+      const allZones = [`zone-masthead`, `zone-lead`, `zone-why`, `zone-byline`, `zone-caption`, `zone-literacy`, `zone-supplement`, `zone-ad`];
+      for (let z = 0; z < allZones.length; z++) {
+        const zoneEl = document.getElementById(allZones[z]);
+        if (zoneEl) {
+          zoneEl.classList.remove(`is-wrong`, `is-found`);
+          // Keep found highlight for any mission already solved
+          for (let m = 0; m < (appState.solvedMissions || []).length; m++) {
+            const solvedIdx = appState.solvedMissions[m];
+            if (MISSIONS[solvedIdx] && MISSIONS[solvedIdx].target === allZones[z]) {
+              zoneEl.classList.add(`is-found`);
+            }
+          }
+        }
+      }
+
+      if (fbEl) {
+        if ((appState.solvedMissions || []).indexOf(idx) !== -1) {
+          fbEl.className = `feedback-banner is-success`;
+          fbEl.textContent = mission.successMsg;
+        } else {
+          fbEl.className = `feedback-banner is-info`;
+          fbEl.textContent = `請點擊下方模擬報紙版面中符合線索的區域。`;
+        }
+      }
+    }
+
+    function checkHuntZone(zoneId) {
+      const idx = appState.currentMissionIdx || 0;
+      const mission = MISSIONS[idx];
+      if (!mission) return;
+      const fbEl = document.getElementById(`hunt-feedback`);
+      const clickedEl = document.getElementById(zoneId);
+
+      // Reset temporary wrong highlights
+      const allZones = [`zone-masthead`, `zone-lead`, `zone-why`, `zone-byline`, `zone-caption`, `zone-literacy`, `zone-supplement`, `zone-ad`];
+      for (let i = 0; i < allZones.length; i++) {
+        const el = document.getElementById(allZones[i]);
+        if (el) el.classList.remove(`is-wrong`);
+      }
+
+      if (zoneId === mission.target) {
+        if (appState.solvedMissions.indexOf(idx) === -1) {
+          appState.solvedMissions.push(idx);
+        }
+        renderHuntUI();
+        saveState();
+        if (fbEl) {
+          fbEl.className = `feedback-banner is-success`;
+          fbEl.textContent = mission.successMsg;
+        }
+      } else {
+        if (clickedEl) clickedEl.classList.add(`is-wrong`);
+        if (fbEl) {
+          fbEl.className = `feedback-banner is-error`;
+          if (zoneId === `zone-ad`) {
+            fbEl.textContent = `這是商業廣告（版面區塊 H），並非採訪報導或任務目標喔，再找找其他區塊！`;
+          } else if (zoneId === `zone-supplement`) {
+            fbEl.textContent = `這是文藝副刊散文（版面區塊 G），屬於文學創作而非新聞報導，請再核對任務線索！`;
+          } else {
+            fbEl.textContent = `這個區塊還不是當前任務要找的線索，請再仔細讀一次「${mission.title}」的提示！`;
+          }
+        }
+      }
+    }
+
+    function handleResetHunt(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再點一次確認重置`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `重新開始尋寶`;
+      appState.solvedMissions = [];
+      appState.currentMissionIdx = 0;
+      renderHuntUI();
+      saveState();
+    }
+
+    /* ---------- SECTION 4: CLIPPING STUDIO & RUBRIC ---------- */
+    function updateClippingField(field, value) {
+      if (!appState.clippingDraft) appState.clippingDraft = {};
+      appState.clippingDraft[field] = value;
+      renderClippingPreview();
+      saveState();
+    }
+
+    function syncClippingInputsFromState() {
+      const d = appState.clippingDraft || {};
+      const map = [
+        [`clip-title`, d.title || ``],
+        [`clip-keywords`, d.keywords || ``],
+        [`clip-paper`, d.paper || ``],
+        [`clip-date`, d.date || ``],
+        [`clip-page`, d.page || ``],
+        [`clip-author`, d.author || ``],
+        [`clip-summary`, d.summary || ``],
+        [`clip-reflection`, d.reflection || ``]
+      ];
+      for (let i = 0; i < map.length; i++) {
+        const el = document.getElementById(map[i][0]);
+        if (el) el.value = map[i][1];
+      }
+    }
+
+    function renderClippingPreview() {
+      const d = appState.clippingDraft || {};
+      const titleEl = document.getElementById(`preview-title`);
+      const kwEl = document.getElementById(`preview-keywords`);
+      const sumEl = document.getElementById(`preview-summary`);
+      const refEl = document.getElementById(`preview-reflection`);
+      const citEl = document.getElementById(`preview-citation`);
+
+      if (titleEl) {
+        if (d.title && d.title.trim()) {
+          titleEl.textContent = d.title.trim();
+          titleEl.classList.remove(`a3-placeholder`);
+        } else {
+          titleEl.innerHTML = `<span class="a3-placeholder">尚未填寫主題名稱——請於左側輸入，或點選「載入示範範例」檢視完整效果</span>`;
+        }
+      }
+
+      if (kwEl) {
+        kwEl.textContent = d.keywords && d.keywords.trim()
+          ? `關鍵字詞：${d.keywords.trim()}`
+          : `關鍵字詞：尚待設定`;
+      }
+
+      if (sumEl) {
+        if (d.summary && d.summary.trim()) {
+          sumEl.textContent = d.summary.trim();
+        } else {
+          sumEl.innerHTML = `<span class="a3-placeholder">尚未填寫 5W1H 重點摘要。先圈出新聞中的人、事、時、地、因、法，再濃縮成三至四句短文。</span>`;
+        }
+      }
+
+      if (refEl) {
+        if (d.reflection && d.reflection.trim()) {
+          refEl.textContent = d.reflection.trim();
+        } else {
+          refEl.innerHTML = `<span class="a3-placeholder">尚未填寫個人觀點與延伸提問。可記錄讀完後的想法、插圖構思，或下一步想比較的其他新聞觀點。</span>`;
+        }
+      }
+
+      if (citEl) {
+        const parts = [];
+        if (d.paper && d.paper.trim()) parts.push(d.paper.trim());
+        if (d.date && d.date.trim()) parts.push(d.date.trim());
+        if (d.page && d.page.trim()) parts.push(d.page.trim());
+        if (d.author && d.author.trim()) parts.push(d.author.trim());
+
+        if (parts.length > 0) {
+          citEl.textContent = `資料來源出處：${parts.join(`・`)}`;
+        } else {
+          citEl.textContent = `資料出處標註預覽：尚未填寫來源報刊與日期（遵守智慧財產權與合理使用原則，引用務必標明出處）`;
+        }
+      }
+    }
+
+    function loadClippingPreset() {
+      appState.clippingDraft = {
+        title: PRESET_CLIPPING.title,
+        keywords: PRESET_CLIPPING.keywords,
+        paper: PRESET_CLIPPING.paper,
+        date: PRESET_CLIPPING.date,
+        page: PRESET_CLIPPING.page,
+        author: PRESET_CLIPPING.author,
+        summary: PRESET_CLIPPING.summary,
+        reflection: PRESET_CLIPPING.reflection
+      };
+      syncClippingInputsFromState();
+      renderClippingPreview();
+      saveState();
+
+      const status = document.getElementById(`studio-status`);
+      if (status) {
+        status.style.display = `flex`;
+        status.className = `feedback-banner is-success`;
+        status.textContent = `已載入「校園減塑行動」剪報示範範例，你可以直接修改文字，觀察右側 A3 版面的即時變化。`;
+      }
+    }
+
+    function handleClearClipping(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再點一次確認清空`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `清空表單`;
+      appState.clippingDraft = {
+        title: ``,
+        keywords: ``,
+        paper: ``,
+        date: ``,
+        page: ``,
+        author: ``,
+        summary: ``,
+        reflection: ``
+      };
+      syncClippingInputsFromState();
+      renderClippingPreview();
+      saveState();
+
+      const status = document.getElementById(`studio-status`);
+      if (status) {
+        status.style.display = `flex`;
+        status.className = `feedback-banner is-info`;
+        status.textContent = `已清空剪報企劃欄位，可重新規劃你的主題。`;
+      }
+    }
+
+    function exportClippingPlan() {
+      const d = appState.clippingDraft || {};
+      const status = document.getElementById(`studio-status`);
+      if (!d.title || !d.title.trim()) {
+        if (status) {
+          status.style.display = `flex`;
+          status.className = `feedback-banner is-error`;
+          status.textContent = `請先填寫「剪報主題名稱」或載入示範範例後再進行匯出。`;
+        }
+        return;
+      }
+
+      const content = [
+        `=== 主題剪報企劃與閱讀摘要單 ===`,
+        `主題名稱：${d.title || `未填寫`}`,
+        `探索關鍵字：${d.keywords || `未填寫`}`,
+        ``,
+        `【資料來源出處】`,
+        `報刊名稱：${d.paper || `未填寫`}`,
+        `出版日期：${d.date || `未填寫`}`,
+        `版次版面：${d.page || `未填寫`}`,
+        `記者／編者：${d.author || `未填寫`}`,
+        ``,
+        `【5W1H 重點摘要】`,
+        `${d.summary || `未填寫`}`,
+        ``,
+        `【我的讀報觀點與延伸提問】`,
+        `${d.reflection || `未填寫`}`,
+        ``,
+        `--- 版面編輯提醒 ---`,
+        `1. A3 紙張四周請留安全邊界，避開折線或裁切地雷區。`,
+        `2. 主標題字體最大，副標與摘要層次分明。`,
+        `3. 確實附上出處標註，尊重智慧財產權。`
+      ].join(`\n`);
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+          window.notebookAppApi.triggerFileDownload({
+            content: content,
+            contentType: `text/plain`,
+            encoding: `UTF-8`,
+            filename: `thematic_clipping_plan.txt`
+          });
+          if (status) {
+            status.style.display = `flex`;
+            status.className = `feedback-banner is-success`;
+            status.textContent = `已匯出「thematic_clipping_plan.txt」企劃單！`;
+          }
+        } else {
+          if (status) {
+            status.style.display = `flex`;
+            status.className = `feedback-banner is-info`;
+            status.textContent = `目前預覽環境未啟用檔案下載，請直接參考右側 A3 版面藍圖謄寫至實體白報紙。`;
+          }
+        }
+      } catch (err) {
+        if (status) {
+          status.style.display = `flex`;
+          status.className = `feedback-banner is-error`;
+          status.textContent = `匯出時發生錯誤，請稍後再試或直接截圖保存右側預覽。`;
+        }
+      }
+    }
+
+    function toggleRubric(idx, checked) {
+      if (!appState.rubricChecks) appState.rubricChecks = [false, false, false, false, false, false];
+      appState.rubricChecks[idx] = Boolean(checked);
+      renderRubric();
+      saveState();
+    }
+
+    function renderRubric() {
+      const checks = appState.rubricChecks || [false, false, false, false, false, false];
+      let done = 0;
+      for (let i = 0; i < 6; i++) {
+        const box = document.getElementById(`rubric-${i}`);
+        const val = Boolean(checks[i]);
+        if (box) box.checked = val;
+        if (val) done++;
+      }
+      const scoreEl = document.getElementById(`rubric-score`);
+      if (scoreEl) {
+        scoreEl.textContent = `已完成檢核：${done} / 6`;
+      }
+    }
+
+    /* ---------- INITIALIZATION ---------- */
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.anatomySelected) appState.anatomySelected = saved.anatomySelected;
+            if (typeof saved.activeSampleIdx === `number`) appState.activeSampleIdx = saved.activeSampleIdx;
+            if (saved.dissectedTags && typeof saved.dissectedTags === `object`) appState.dissectedTags = saved.dissectedTags;
+            if (typeof saved.currentMissionIdx === `number`) appState.currentMissionIdx = saved.currentMissionIdx;
+            if (Array.isArray(saved.solvedMissions)) appState.solvedMissions = saved.solvedMissions;
+            if (saved.clippingDraft && typeof saved.clippingDraft === `object`) appState.clippingDraft = saved.clippingDraft;
+            if (Array.isArray(saved.rubricChecks)) appState.rubricChecks = saved.rubricChecks;
+          }
+        }
+      } catch (err) {
+        // Proceed with defaults if getAppState fails
+      }
+
+      selectAnatomy(appState.anatomySelected || `masthead`, true);
+      selectSample(appState.activeSampleIdx || 0, true);
+      renderHuntUI();
+      syncClippingInputsFromState();
+      renderClippingPreview();
+      renderRubric();
+      updateGlobalProgress();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
